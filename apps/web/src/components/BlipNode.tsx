@@ -4,7 +4,7 @@ import { AgentCard } from "./AgentCards";
 import { BlipCard, type BlipActions } from "./BlipCard";
 import { TypingBubble } from "./TypingBubble";
 import { AgentThinking, type PendingAgent } from "./AgentStatus";
-import { isOwnBlip } from "./ui";
+import { authorTone, isOwnBlip } from "./ui";
 
 /** Decision replay: shows the thread read-only and marks cited / current blips. */
 export interface ReplayDecor {
@@ -46,6 +46,7 @@ export function BlipNode(props: {
     "rw-blip",
     blip.kind === "agent" ? "rw-blip--agent" : "rw-blip--human",
     own ? "rw-blip--own" : "",
+    blip.kind === "human" ? `rw-blip--tone-${authorTone(byId, blip.author)}` : "",
     lockedBy ? "rw-blip--locked" : "",
     blip.pinned ? "rc-is-pinned" : "",
     blip.card ? "rc-has-card" : "",

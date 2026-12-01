@@ -37,6 +37,28 @@ export function avatarColor(name: string): string {
   return `hsl(${hue} 55% 45%)`;
 }
 
+/** Number of card shades (`rw-blip--tone-0..N-1`) defined in wave-panel.css. */
+export const AUTHOR_TONES = 6;
+
+const toneCache = new WeakMap<ReadonlyMap<string, BlipView>, Map<string, number>>();
+
+/** Card shade index for a human author: people get shades in order of their first blip
+ *  (createdAt, then id), so everyone derives the same mapping. Wraps after AUTHOR_TONES. */
+export function authorTone(byId: ReadonlyMap<string, BlipView>, author: string): number {
+  let tones = toneCache.get(byId);
+  if (!tones) {
+    tones = new Map();
+    const humans = [...byId.values()]
+      .filter((b) => b.kind === "human")
+      .sort((a, b) => a.createdAt - b.createdAt || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    for (const b of humans) {
+      if (!tones.has(b.author)) tones.set(b.author, tones.size % AUTHOR_TONES);
+    }
+    toneCache.set(byId, tones);
+  }
+  return tones.get(author) ?? 0;
+}
+
 /** True when a blip was authored by the current user (name-based, matches presence). */
 export function isOwnBlip(blip: BlipView, myName: string): boolean {
   return blip.kind === "human" && blip.author === myName;

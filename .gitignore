@@ -9,5 +9,3 @@ __pycache__/
 # Blip attachments stored by the API (apps/api/main.py, UPLOAD_DIR)
 apps/api/uploads/
 
-# Embedded/experimental repo, not part of Rewave
-UXGremlin/

@@ -294,6 +294,17 @@
   background: var(--paper-selected);
   border-left: var(--stroke) solid var(--ink);
 }
+/* Each person gets their own parchment shade (order of first blip) so replies from
+   different people stay distinguishable. Ink contrast stays > 10:1 on every shade. */
+.rw-wavepanel .rw-blip--tone-0 > .rw-blip-card { background: #f0e6cc; }
+.rw-wavepanel .rw-blip--tone-1 > .rw-blip-card { background: #f3dcc4; }
+.rw-wavepanel .rw-blip--tone-2 > .rw-blip-card { background: #e3e4c2; }
+.rw-wavepanel .rw-blip--tone-3 > .rw-blip-card { background: #ead3b0; }
+.rw-wavepanel .rw-blip--tone-4 > .rw-blip-card { background: #dfdccb; }
+.rw-wavepanel .rw-blip--tone-5 > .rw-blip-card { background: #efd5cd; }
+.rw-wavepanel .rw-blip--human.rw-blip--own > .rw-blip-card {
+  border-left-width: 5px;
+}
 .rw-wavepanel .rw-blip--agent > .rw-blip-card {
   background: var(--highlight);
   border-left: var(--stroke) solid var(--ink);
